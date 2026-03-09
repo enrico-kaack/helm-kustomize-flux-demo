@@ -1,0 +1,23 @@
+{
+  "name": "Kubernetes Demo (Kustomize, Helm, Flux)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {
+      "version": "latest",
+      "helm": "latest",
+      "minikube": "latest"
+    },
+    "ghcr.io/devcontainers-contrib/features/kustomize:1": {
+      "version": "latest"
+    }
+  },
+  "postCreateCommand": "curl -s https://fluxcd.io/install.sh | sudo bash",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-kubernetes-tools.vscode-kubernetes-tools",
+        "redhat.vscode-yaml"
+      ]
+    }
+  }
+}
