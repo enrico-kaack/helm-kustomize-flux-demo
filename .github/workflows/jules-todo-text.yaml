@@ -1,0 +1,23 @@
+name: Trigger Jules
+
+on:
+  issues:
+    types: [labeled]
+
+jobs:
+  jules-text:
+    # Trigger nur bei Label 'j-text' UND autorisiertem User
+    if: github.event.label.name == 'j-text' && contains(fromJSON('["enrico-kaack"]'), github.actor)
+    uses: ./.github/workflows/jules-invoke.yaml
+    with:
+      prompt: |
+        ${{ vars.TEXT_PROMPT }}
+
+        **Input aus dem Issue:**
+        ## Titel: ${{ github.event.issue.title }}
+
+        ## Beschreibung/Content:
+        ${{ github.event.issue.body }}
+      starting_branch: "main"
+    secrets:
+      jules_api_key: ${{ secrets.JULES_API_KEY }}
