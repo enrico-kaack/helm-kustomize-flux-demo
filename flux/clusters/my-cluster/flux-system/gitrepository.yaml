@@ -1,4 +1,4 @@
-apiVersion: source.toolkit.fluxcd.io/v1beta2
+apiVersion: source.toolkit.fluxcd.io/v1
 kind: GitRepository
 metadata:
   name: demo-repo
@@ -7,4 +7,4 @@ spec:
   interval: 1m0s
   url: https://github.com/enrico-kaack/helm-kustomize-flux-demo.git
   ref:
-    branch: main
+    branch: experiment/flux

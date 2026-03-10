@@ -17,6 +17,13 @@ Dieses Projekt enthält eine Konfiguration (`.devcontainer/devcontainer.json`), 
 1. **GitHub Codespaces**: Klicke einfach auf den "Code" Button in GitHub, wechsle zum Tab "Codespaces" und erstelle einen neuen Codespace für dieses Repository. Nach wenigen Minuten hast du eine fertige Entwicklungsumgebung im Browser.
 2. **VS Code Remote - Containers**: Wenn du lokal arbeitest, öffne das Projekt in VS Code. Wenn du die Erweiterung "Dev Containers" installiert hast, wird VS Code dich fragen, ob du das Projekt im Container öffnen möchtest.
 
+## Instalaltion
+
+Für Flux müssen die entsprechenden Flux Controller noch auf dem Cluster installiert sein. Dazu folgt man der Anleitung https://fluxcd.io/flux/installation/#dev-install:
+```
+flux install
+```
+
 ## Verzeichnisstruktur
 
 - `.devcontainer/`: Konfiguration für die Entwicklungsumgebung.
