@@ -10,8 +10,11 @@ labels:
 patches:
   - target:
       kind: Deployment
-      name: my-app
+      name: demo-app
     patch: |-
-      - op: replace
-        path: /spec/replicas
-        value: 2
+      - op: add  # Changed from replace
+        path: /spec/template/spec/containers/0/resources
+        value:
+          limits:
+            cpu: "500m"
+            memory: "128Mi"
